@@ -22,6 +22,7 @@ import { CursosAbiertos } from "./_components/cursos-abiertos";
 import LogoImafH from "@/public/logo-imaf-horizontal.webp";
 import LogoImafV from "@/public/logo-imaf-vertical.webp";
 import imgHero from "@/public/image-hero.webp";
+import imgCta from "@/public/image-imaf.webp";
 import { SEDE } from "@/lib/modalidad";
 import { FAQ_ITEMS } from "@/lib/faq";
 import {
@@ -248,22 +249,26 @@ export default function LandingPage() {
               </ul>
             </div>
 
-            {/* Imagen: antes desaparecía en móvil y la portada quedaba en
-                solo texto. Ahora se adapta a una proporción apaisada. */}
+            {/* Video vertical: la caja reserva su proporción para evitar
+                saltos de layout y muestra el video completo en móvil. */}
             <div className="relative lg:col-span-5">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 hidden translate-x-4 translate-y-4 rounded-2xl border-2 border-primary/25 sm:block"
               />
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ambient-shadow lg:aspect-[4/5]">
-                <Image
-                  src={imgHero}
-                  alt="Estudiante del IMAF inscribiéndose desde su teléfono"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  priority
-                />
+              <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-surface-container ambient-shadow lg:aspect-[3/4]">
+                <video
+                  aria-hidden="true"
+                  poster={imgHero.src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="absolute inset-0 size-full object-cover object-top"
+                >
+                  <source src="/video-imaf.mp4" type="video/mp4" />
+                </video>
               </div>
 
               <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-lg bg-surface-container-lowest p-4 ambient-shadow sm:-left-6 sm:p-5">
@@ -528,6 +533,18 @@ export default function LandingPage() {
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 lg:px-16">
           <div className="relative overflow-hidden rounded-2xl bg-primary px-8 py-16 text-center text-primary-foreground ambient-shadow md:px-16 md:py-20">
+            <Image
+              src={imgCta}
+              alt=""
+              aria-hidden="true"
+              fill
+              className="object-cover object-top"
+              sizes="(max-width: 1152px) 100vw, 1152px"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-primary/90"
+            />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-primary-foreground/10 blur-2xl"

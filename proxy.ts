@@ -179,8 +179,9 @@ export const config = {
    * - public files (images, etc.)
    * - archivos de la PWA: el navegador los pide sin importar si hay sesión, y
    *   rechaza un service worker que responde con una redirección al login
+   * - videos: una redirección al login rompe la reproducción del hero
    */
   matcher: [
-    "/((?!api/|_next/static|_next/image|favicon.ico|sw\\.js$|manifest\\.webmanifest$|offline\\.html$|robots\\.txt$|sitemap\\.xml$|opengraph-image|twitter-image|google.*\\.html$|BingSiteAuth\\.xml$|\\.well-known/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api/|_next/static|_next/image|favicon.ico|sw\\.js$|manifest\\.webmanifest$|offline\\.html$|robots\\.txt$|sitemap\\.xml$|opengraph-image|twitter-image|google.*\\.html$|BingSiteAuth\\.xml$|\\.well-known/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp4|webm)$).*)",
   ],
 };
