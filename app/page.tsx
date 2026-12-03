@@ -8,9 +8,7 @@ import {
   Award,
   Clock,
   Target,
-  Phone,
   MapPin,
-  Instagram,
   BadgeCheck,
   CheckCircle2,
   MessageCircle,
@@ -18,9 +16,8 @@ import {
 } from "lucide-react";
 import { FAQSection } from "./_components/faq-section";
 import { LandingNav } from "./_components/landing-nav";
+import { LandingFooter } from "./_components/landing-footer";
 import { CursosAbiertos } from "./_components/cursos-abiertos";
-import LogoImafH from "@/public/logo-imaf-horizontal.webp";
-import LogoImafV from "@/public/logo-imaf-vertical.webp";
 import imgHero from "@/public/image-hero.webp";
 import imgCta from "@/public/image-imaf.webp";
 import { SEDE } from "@/lib/modalidad";
@@ -585,166 +582,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-outline-variant bg-surface-container-low py-16">
-        <div className="mx-auto max-w-7xl px-6 lg:px-16">
-          <div className="mb-12 grid gap-12 md:grid-cols-11">
-            <div className="space-y-4 md:col-span-4">
-              <div className="flex items-center">
-                <Image
-                  src={LogoImafH}
-                  alt="IMAF"
-                  width={96}
-                  height={46}
-                  className="hidden h-auto w-26 md:block"
-                />
-                <Image
-                  src={LogoImafV}
-                  alt="IMAF"
-                  width={44}
-                  height={45}
-                  className="h-auto w-11 md:hidden"
-                />
-              </div>
-              <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Instituto público dedicado a la formación práctica de la mujer,
-                la familia y el desarrollo laboral. Cursos presenciales,
-                accesibles y con certificación oficial.
-              </p>
-              <div className="flex gap-2 pt-1">
-                <a
-                  href="https://wa.me/584121512141"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp del IMAF"
-                  className="flex size-9 items-center justify-center rounded-full bg-surface-container-high text-on-surface transition-colors hover:bg-primary hover:text-primary-foreground"
-                >
-                  <MessageCircle className="size-4" />
-                </a>
-                <a
-                  href="https://www.instagram.com/imaf_independencia?igsh=MXBoMnJrOHJ5aHk2aw=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram del IMAF"
-                  className="flex size-9 items-center justify-center rounded-full bg-surface-container-high text-on-surface transition-colors hover:bg-primary hover:text-primary-foreground"
-                >
-                  <Instagram className="size-4" />
-                </a>
-              </div>
-            </div>
-            <div className="space-y-4 md:col-span-2">
-              <h4 className="text-xs font-semibold tracking-widest text-on-surface uppercase">
-                Estudiantes
-              </h4>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li>
-                  <a
-                    href="#cursos"
-                    className="transition-colors hover:text-primary"
-                  >
-                    Cursos abiertos
-                  </a>
-                </li>
-                <li>
-                  <Link
-                    href="/register"
-                    className="transition-colors hover:text-primary"
-                  >
-                    Crear cuenta
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/login"
-                    className="transition-colors hover:text-primary"
-                  >
-                    Iniciar sesión
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="space-y-4 md:col-span-2">
-              <h4 className="text-xs font-semibold tracking-widest text-on-surface uppercase">
-                Recursos
-              </h4>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li>
-                  <a
-                    href="#beneficios"
-                    className="transition-colors hover:text-primary"
-                  >
-                    Beneficios
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#como-funciona"
-                    className="transition-colors hover:text-primary"
-                  >
-                    Cómo funciona
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#faq"
-                    className="transition-colors hover:text-primary"
-                  >
-                    Preguntas frecuentes
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div className="space-y-4 md:col-span-3">
-              <h4 className="text-xs font-semibold tracking-widest text-on-surface uppercase">
-                Contacto
-              </h4>
-              <div className="space-y-3 text-sm text-muted-foreground">
-                <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <div>
-                    <a
-                      href="https://wa.me/584121512141"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-primary"
-                    >
-                      +58 412-151 21 41
-                    </a>
-                    <p className="mt-1 text-xs">WhatsApp</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Instagram className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <div>
-                    <a
-                      href="https://www.instagram.com/imaf_independencia?igsh=MXBoMnJrOHJ5aHk2aw=="
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-primary"
-                    >
-                      @imaf_independencia
-                    </a>
-                    <p className="mt-1 text-xs">Instagram</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <div>
-                    <p>{SEDE}.</p>
-                    <p className="mt-1 text-xs">Dirección</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="border-t border-outline-variant pt-8">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Alcaldía de Independencia. Todos los
-              derechos reservados. · Instituto de la Mujer, Atención a la
-              Familia y Formación para el Trabajo (IMAF)
-            </p>
-          </div>
-        </div>
-      </footer>
+      <LandingFooter />
     </div>
   );
 }

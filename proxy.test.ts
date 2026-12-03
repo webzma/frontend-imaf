@@ -41,6 +41,13 @@ describe("proxy", () => {
       expect(res.status).toBe(200);
     });
 
+    it("deja pasar los avisos legales", async () => {
+      const indexRes = await proxy(request("/legal"));
+      const docRes = await proxy(request("/legal/privacidad"));
+      expect(indexRes.status).toBe(200);
+      expect(docRes.status).toBe(200);
+    });
+
     it("manda al login desde una ruta protegida", async () => {
       const res = await proxy(request("/admin"));
       expect(res.headers.get("location")).toContain("/login");
@@ -147,6 +154,17 @@ describe("proxy", () => {
       const res = await proxy(request("/", { token: "t" }));
 
       expect(res.headers.get("location")).toContain("/admin");
+    });
+
+    it("puede consultar los avisos legales estando autenticado", async () => {
+      vi.stubGlobal("fetch", mockMe("estudiante"));
+
+      const res = await proxy(
+        request("/legal/privacidad", { token: "t", role: "estudiante" }),
+      );
+
+      expect(res.status).toBe(200);
+      expect(res.headers.get("location")).toBeNull();
     });
   });
 

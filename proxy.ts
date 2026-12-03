@@ -108,13 +108,14 @@ export async function proxy(request: NextRequest) {
     null;
 
   const isAuthRoute = AUTH_ROUTES.some((route) => pathname.startsWith(route));
+  const isLegalRoute = pathname === "/legal" || pathname.startsWith("/legal/");
   const matchedBase = Object.keys(PROTECTED_ROUTES).find((base) =>
     pathname.startsWith(base),
   );
 
-  // --- Sin token: solo pasan la raíz y las pantallas de autenticación ---
+  // --- Sin token: pasan la raíz, los avisos legales y las pantallas de autenticación ---
   if (!token) {
-    if (pathname === "/" || isAuthRoute) {
+    if (pathname === "/" || isAuthRoute || isLegalRoute) {
       return NextResponse.next();
     }
     return NextResponse.redirect(new URL("/login", request.url));
@@ -124,10 +125,10 @@ export async function proxy(request: NextRequest) {
   const role = await resolveRole(token);
 
   if (!role) {
-    // El token ya no sirve. En las pantallas de autenticación se limpia la
+    // El token ya no sirve. En rutas públicas o de autenticación se limpia la
     // sesión y se deja seguir, para no dejar al usuario dando vueltas entre
     // `/login` y su panel.
-    if (pathname === "/" || isAuthRoute) {
+    if (pathname === "/" || isAuthRoute || isLegalRoute) {
       const response = NextResponse.next();
       borrarSesion(response, secure);
       return response;
