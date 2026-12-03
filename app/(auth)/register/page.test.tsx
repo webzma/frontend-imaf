@@ -109,13 +109,31 @@ async function llenarDatosValidos(
   }
 }
 
+async function aceptarTerminos(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(
+    screen.getByRole("checkbox", { name: /al continuar y crear tu cuenta/i }),
+  );
+}
+
 /* ── Tests ── */
 
 describe("Página de registro", () => {
+  it("mantiene deshabilitado el botón 'Crear cuenta' hasta aceptar los términos y políticas", async () => {
+    const user = userEvent.setup();
+    render(<RegisterPage />);
+
+    const submit = screen.getByRole("button", { name: /crear cuenta/i });
+    expect(submit).toBeDisabled();
+
+    await aceptarTerminos(user);
+    expect(submit).toBeEnabled();
+  });
+
   it("muestra los errores de los campos obligatorios al enviar vacío", async () => {
     const user = userEvent.setup();
     render(<RegisterPage />);
 
+    await aceptarTerminos(user);
     await user.click(screen.getByRole("button", { name: /crear cuenta/i }));
 
     expect(
@@ -152,6 +170,7 @@ describe("Página de registro", () => {
     await llenarDatosValidos(user);
     await user.type(screen.getByLabelText("Contraseña"), "clave12345");
     await user.type(screen.getByLabelText("Confirmar contraseña"), "otra12345");
+    await aceptarTerminos(user);
 
     await user.click(screen.getByRole("button", { name: /crear cuenta/i }));
 
@@ -181,6 +200,7 @@ describe("Página de registro", () => {
       screen.getByLabelText("Confirmar contraseña"),
       "clave12345",
     );
+    await aceptarTerminos(user);
 
     await user.click(screen.getByRole("button", { name: /crear cuenta/i }));
 
@@ -205,6 +225,7 @@ describe("Página de registro", () => {
       screen.getByLabelText("Confirmar contraseña"),
       "clave12345",
     );
+    await aceptarTerminos(user);
 
     await user.click(screen.getByRole("button", { name: /crear cuenta/i }));
 
@@ -231,5 +252,22 @@ describe("Página de registro", () => {
     expect((body.get("foto_cedula") as File).name).toBe("cedula.jpg");
 
     await waitFor(() => expect(pushMock).toHaveBeenCalledWith("/estudiante"));
+  });
+
+  it("enlaza correctamente a soporte por WhatsApp, privacidad y términos al pie", () => {
+    render(<RegisterPage />);
+
+    expect(screen.getByRole("link", { name: "Soporte" })).toHaveAttribute(
+      "href",
+      "https://wa.me/584121512141",
+    );
+    expect(screen.getByRole("link", { name: "Privacidad" })).toHaveAttribute(
+      "href",
+      "/legal/privacidad",
+    );
+    expect(screen.getByRole("link", { name: "Términos" })).toHaveAttribute(
+      "href",
+      "/legal/terminos",
+    );
   });
 });

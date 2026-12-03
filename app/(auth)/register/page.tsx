@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -39,6 +40,7 @@ export default function RegisterPage() {
     null,
   );
   const [fotoCedulaError, setFotoCedulaError] = useState("");
+  const [aceptaTerminos, setAceptaTerminos] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -567,12 +569,65 @@ export default function RegisterPage() {
             </div>
           </div>
 
+          {/* Aceptación de términos y políticas */}
+          <div className="flex items-start gap-3 rounded-sm border border-outline-variant bg-surface-container-low px-4 py-3.5">
+            <Checkbox
+              id="acepta_terminos"
+              checked={aceptaTerminos}
+              onCheckedChange={(checked) => setAceptaTerminos(checked === true)}
+              className="mt-0.5"
+            />
+            <label
+              htmlFor="acepta_terminos"
+              className="cursor-pointer font-sans text-xs leading-relaxed text-muted-foreground"
+            >
+              Al continuar y crear tu cuenta, declaras haber leído y aceptado
+              los{" "}
+              <Link
+                href="/legal/terminos"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Términos y condiciones de uso
+              </Link>
+              , el{" "}
+              <Link
+                href="/legal/privacidad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Aviso de privacidad y protección de datos
+              </Link>
+              , las{" "}
+              <Link
+                href="/legal/reglas-academicas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Reglas académicas y de inscripción
+              </Link>{" "}
+              y demás{" "}
+              <Link
+                href="/legal"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Avisos legales
+              </Link>{" "}
+              de IMAF.
+            </label>
+          </div>
+
           {/* Submit */}
           <div className="pt-2">
             <Button
               type="submit"
               className="w-full h-11 font-sans font-semibold tracking-wide"
-              disabled={loading}
+              disabled={loading || !aceptaTerminos}
             >
               {loading ? (
                 "Registrando..."
@@ -583,8 +638,8 @@ export default function RegisterPage() {
           </div>
         </form>
 
-        <div className="mt-10 pt-8 flex items-center justify-between">
-          <p className="font-sans text-sm text-muted-foreground sm:hidden">
+        <div className="mt-8 pt-8 flex-col items-center justify-between">
+          <p className="font-sans text-sm text-muted-foreground sm:hidden mb-6">
             ¿Ya tienes cuenta?{" "}
             <Link
               href="/login"
@@ -594,15 +649,26 @@ export default function RegisterPage() {
             </Link>
           </p>
           <div className="ml-auto flex gap-5 text-xs text-muted-foreground">
-            <span className="hover:text-muted-foreground cursor-pointer transition-colors">
+            <a
+              href="https://wa.me/584121512141"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm transition-colors hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
               Soporte
-            </span>
-            <span className="hover:text-muted-foreground cursor-pointer transition-colors">
+            </a>
+            <Link
+              href="/legal/privacidad"
+              className="rounded-sm transition-colors hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
               Privacidad
-            </span>
-            <span className="hover:text-muted-foreground cursor-pointer transition-colors">
+            </Link>
+            <Link
+              href="/legal/terminos"
+              className="rounded-sm transition-colors hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
               Términos
-            </span>
+            </Link>
           </div>
         </div>
       </div>
