@@ -8,10 +8,10 @@ import LogoImafH from "@/public/logo-imaf-horizontal.webp";
 import LogoImafV from "@/public/logo-imaf-vertical.webp";
 
 const sections = [
-  { href: "#cursos", label: "Cursos" },
-  { href: "#beneficios", label: "Beneficios" },
-  { href: "#como-funciona", label: "Cómo funciona" },
-  { href: "#faq", label: "Preguntas frecuentes" },
+  { href: "/#cursos", label: "Cursos" },
+  { href: "/#beneficios", label: "Beneficios" },
+  { href: "/#como-funciona", label: "Cómo funciona" },
+  { href: "/#faq", label: "Preguntas frecuentes" },
 ];
 
 export function LandingNav() {
@@ -42,13 +42,13 @@ export function LandingNav() {
 
           <div className="hidden md:flex items-center gap-8">
             {sections.map((s) => (
-              <a
+              <Link
                 key={s.href}
                 href={s.href}
                 className="text-sm text-muted-foreground hover:text-on-surface transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 {s.label}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -85,13 +85,13 @@ export function LandingNav() {
             <ul className="flex flex-col border-t border-outline-variant pt-2">
               {sections.map((s) => (
                 <li key={s.href}>
-                  <a
+                  <Link
                     href={s.href}
                     onClick={() => setOpen(false)}
                     className="block py-3 text-sm text-muted-foreground hover:text-on-surface transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {s.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
